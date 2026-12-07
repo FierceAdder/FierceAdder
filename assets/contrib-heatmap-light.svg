@@ -390,12 +390,13 @@
     <text x="841.0" y="153.0" fill="#D0D7DE" font-family="JetBrains Mono, Fira Code, 'Courier New', Menlo, Monaco, monospace" font-size="14" font-weight="400" text-anchor="middle" opacity="0" style="animation: termReveal 0.2s ease 1.06s forwards;"><title>2026-12-04: 0 contributions</title>.</text>
     <text x="841.0" y="170.0" fill="#9BE9A8" font-family="JetBrains Mono, Fira Code, 'Courier New', Menlo, Monaco, monospace" font-size="14" font-weight="400" text-anchor="middle" opacity="0" style="animation: termReveal 0.2s ease 1.065s forwards;"><title>2026-12-05: 4 contributions</title>:</text>
     <text x="841.0" y="187.0" fill="#216E39" font-family="JetBrains Mono, Fira Code, 'Courier New', Menlo, Monaco, monospace" font-size="13" font-weight="700" text-anchor="middle" opacity="0" style="animation: termReveal 0.2s ease 1.07s forwards;"><title>2026-12-06: 24 contributions</title>@</text>
+    <text x="856.5" y="85.0" fill="#D0D7DE" font-family="JetBrains Mono, Fira Code, 'Courier New', Menlo, Monaco, monospace" font-size="14" font-weight="400" text-anchor="middle" opacity="0" style="animation: termReveal 0.2s ease 1.06s forwards;"><title>2026-12-07: 0 contributions</title>.</text>
   </g>
 
   <!-- Terminal Bottom Status Bar -->
   <g font-family="JetBrains Mono, Fira Code, 'Courier New', Menlo, Monaco, monospace" font-size="12" fill="#216E39" font-weight="500">
     <text x="35" y="235">
-      377 contributions   ·   2 day streak   ·   best day 44
+      377 contributions   ·   7 day streak   ·   best day 44
     </text>
   </g>
 </svg>
