@@ -10,153 +10,33 @@ permissions:
   contents: write
 
 jobs:
-  # ─────────────────────────────────────────
-  # Job 1: Neofetch / Terminal Stats SVG
-  # ─────────────────────────────────────────
-  terminal-stats:
-    name: 💻 Generate Terminal Stats SVG
+  update:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_USERNAME: ${{ github.repository_owner }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: pip install requests
-
-      - name: Generate dark mode SVG
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_USERNAME: ${{ github.repository_owner }}
-        run: python scripts/generate_terminal_svg.py --mode dark
-
-      - name: Generate light mode SVG
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_USERNAME: ${{ github.repository_owner }}
-        run: python scripts/generate_terminal_svg.py --mode light
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: terminal-svgs
-          path: assets/*_mode.svg
-
-  # ─────────────────────────────────────────
-  # Job 2: Contribution Heatmap (terminal style)
-  # ─────────────────────────────────────────
-  heatmap:
-    name: 🔥 Generate Contribution Heatmap
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install dependencies
-        run: pip install requests
-
-      - name: Generate heatmap SVGs
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_USERNAME: ${{ github.repository_owner }}
-        run: python scripts/generate_heatmap.py
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: heatmap-svgs
-          path: assets/contrib-heatmap-*.svg
-
-  # ─────────────────────────────────────────
-  # Job 3: GitHub Stats Dashboard SVG
-  # ─────────────────────────────────────────
-  github-stats:
-    name: 📊 Generate GitHub Stats Dashboard SVG
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Generate stats dashboard SVG
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_USERNAME: ${{ github.repository_owner }}
-        run: python scripts/generate_github_stats_svg.py
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: github-stats-svg
-          path: assets/github-stats.svg
-
-  # ─────────────────────────────────────────
-  # Job 4: 3D Tech Stack SVG
-  # ─────────────────────────────────────────
-  techstack:
-    name: 🎹 Generate 3D Tech Stack SVG
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Generate 3D keycap SVG
-        run: python scripts/generate_techstack_svg.py
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: techstack-svg
-          path: assets/techstack-3d-dark.svg
-
-  # ─────────────────────────────────────────
-  # Job 5: Commit all generated assets
-  # ─────────────────────────────────────────
-  commit-assets:
-    name: 📦 Commit All Assets
-    needs: [terminal-stats, heatmap, github-stats, techstack]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Download terminal SVGs
-        uses: actions/download-artifact@v4
-        with:
-          name: terminal-svgs
-          path: assets/
-
-      - name: Download heatmap SVGs
-        uses: actions/download-artifact@v4
-        with:
-          name: heatmap-svgs
-          path: assets/
-
-      - name: Download github stats SVG
-        uses: actions/download-artifact@v4
-        with:
-          name: github-stats-svg
-          path: assets/
-
-      - name: Download techstack SVG
-        uses: actions/download-artifact@v4
-        with:
-          name: techstack-svg
-          path: assets/
+      # A card that cannot be refreshed keeps its last version and does not hold back the others.
+      - name: LeetCode rating
+        run: python scripts/generate_lc_rating_svg.py
+        continue-on-error: true
+      - name: Neofetch
+        run: python scripts/generate_terminal_svg.py
+      - name: Activity
+        if: ${{ !cancelled() }}
+        run: python scripts/generate_activity_svg.py
 
       - name: Commit and push
+        if: ${{ !cancelled() }}
         run: |
+          python scripts/check_cards.py
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/
+          git add assets/ data/leetcode.json
           git diff --cached --quiet || git commit -m "chore: auto-update readme assets [skip ci]"
           git push
