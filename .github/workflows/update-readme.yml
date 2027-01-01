@@ -42,7 +42,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: terminal-svgs
-          path: assets/*.svg
+          path: assets/*_mode.svg
 
   # ─────────────────────────────────────────
   # Job 2: Contribution Heatmap (terminal style)
@@ -70,7 +70,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: heatmap-svgs
-          path: assets/*.svg
+          path: assets/contrib-heatmap-*.svg
 
   # ─────────────────────────────────────────
   # Job 3: GitHub Stats Dashboard SVG
