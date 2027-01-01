@@ -29,10 +29,23 @@ def text(x, y, s, fill, size=13, weight=400, extra=""):
     return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" {extra}>{esc(s)}</text>'
 
 
+# Cards far down the page load long before they are seen, so those also get a slow "wave" that keeps passing.
+MOTION = ("@keyframes enter{from{opacity:0;transform:translateY(8px)}}.enter{animation:enter .5s ease-out both}"
+          "@keyframes wave{0%,16%,to{opacity:1}8%{opacity:.35}}.wave{animation:enter .5s ease-out both,wave 9s ease-in-out infinite}")
+
+
+def enter(body, delay):
+    return f'<g class="enter" style="animation-delay:{delay:.2f}s">{body}</g>'
+
+
+def wave(body, delay):
+    return f'<g class="wave" style="animation-delay:{delay:.2f}s,{2 + delay * 3:.2f}s">{body}</g>'
+
+
 def window(w, h, t, title, body, css=""):
     """A terminal window with body inside."""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">
-<style>{css}@media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}</style>
+<style>{MOTION}{css}@media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}</style>
 <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="10" fill="{t['bg']}" stroke="{t['border']}"/>
 <circle cx="22" cy="19" r="5.5" fill="#FF5F56"/><circle cx="39" cy="19" r="5.5" fill="#FEBC2E"/><circle cx="56" cy="19" r="5.5" fill="#28C840"/>
 {text(w / 2, 23, title, t['muted'], 12, extra='text-anchor="middle"')}

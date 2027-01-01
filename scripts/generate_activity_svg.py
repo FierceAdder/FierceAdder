@@ -3,7 +3,7 @@
 from datetime import date
 from math import log
 
-from card import THEMES, github, save, text, window
+from card import THEMES, github, save, text, wave, window
 
 W, H, TALLEST = 860, 392, 17
 
@@ -31,12 +31,12 @@ def skyline(weeks, peak, t):
             for k in range(tall):
                 color = t["heat"][min(4, k * 5 // TALLEST)]
                 paths.setdefault(color, []).append(f"M{x} {y - k * 6}h0")
-        out.append(f'<g style="animation-delay:{w * 0.018:.2f}s">' + "".join(f'<path d="{"".join(p)}" stroke="{c}"/>' for c, p in paths.items()) + "</g>")
+        out.append(wave("".join(f'<path d="{"".join(p)}" stroke="{c}"/>' for c, p in paths.items()), w * 0.03))
         first = date.fromisoformat(week["contributionDays"][0]["date"])
         if first.month != month and w < len(weeks) - 2 and first.day <= 7:
             month = first.month
             out.append(text(28 + w * 14, 262, f"{first:%b}", t["muted"], 11, extra='stroke="none"'))
-    return f'<g class="sky" stroke-width="4.6" stroke-linecap="round">{"".join(out)}</g>'
+    return f'<g stroke-width="4.6" stroke-linecap="round">{"".join(out)}</g>'
 
 
 def main():
@@ -61,7 +61,6 @@ def main():
     figures = [(f"{cal['totalContributions']:,}", "contributions in the last year"),
                (str(longest_streak([d["contributionCount"] for d in days])), "days, longest streak"),
                (str(best["contributionCount"]), f"on the best day, {date.fromisoformat(best['date']):%d %b}")]
-    css = "@keyframes rise{from{opacity:0;transform:translateY(8px)}}.sky g{animation:rise .5s ease-out both}"
     for mode, t in THEMES.items():
         body = [skyline(cal["weeks"], peak, t), f'<path d="M28 280H832" stroke="{t["line"]}"/>']
         for i, (n, label) in enumerate(figures):
@@ -74,7 +73,7 @@ def main():
             body += [f'<circle cx="{label_x + 4}" cy="364" r="4" fill="{color}"/>', text(label_x + 14, 368, label, t["text"], 11.5)]
             x, label_x = x + width, label_x + len(label) * 7 + 34
         body.append(text(832, 368, "repos by main language", t["muted"], 11, extra='text-anchor="end"'))
-        save(f"activity-{mode}.svg", window(W, H, t, "ashmit@portfolio: ./contributions.sh", "\n".join(body), css))
+        save(f"activity-{mode}.svg", window(W, H, t, "ashmit@portfolio: ./contributions.sh", "\n".join(body)))
 
 
 if __name__ == "__main__":

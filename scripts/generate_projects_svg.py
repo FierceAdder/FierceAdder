@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One card per project, so each can link to its own repository from the README."""
-from card import THEMES, save, text, window
+from card import THEMES, enter, save, text, window
 
 W, H = 420, 208
 PROJECTS = [
@@ -18,10 +18,12 @@ PROJECTS = [
      "React, Express, MongoDB, AWS S3"),
 ]
 
-for slug, name, tagline, lines, stack in PROJECTS:
+CSS = "@keyframes nudge{0%,80%,to{transform:none}90%{transform:translateX(5px)}}.nudge{animation:nudge 3.5s ease-in-out infinite}"
+
+for n, (slug, name, tagline, lines, stack) in enumerate(PROJECTS):
     for mode, t in THEMES.items():
         body = [text(22, 66, name, t["text"], 18, 700), text(22, 87, tagline, t["blue"], 12.5),
-                text(398, 66, "open ->", t["muted"], 11, extra='text-anchor="end"')]
+                text(398, 66, "open ->", t["muted"], 11, extra='text-anchor="end" class="nudge"')]
         body += [text(22, 116 + i * 18, line, t["text"], 12) for i, line in enumerate(lines)]
         body.append(text(22, 186, stack, t["muted"], 11))
-        save(f"project-{slug}-{mode}.svg", window(W, H, t, f"~/projects/{slug}", "\n".join(body)))
+        save(f"project-{slug}-{mode}.svg", window(W, H, t, f"~/projects/{slug}", "\n".join(enter(line, n * 0.15 + i * 0.07) for i, line in enumerate(body)), CSS))

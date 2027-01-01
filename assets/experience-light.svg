@@ -1,37 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="318" viewBox="0 0 860 318" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">
-<style>@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+<style>@keyframes enter{from{opacity:0;transform:translateY(8px)}}.enter{animation:enter .5s ease-out both}@keyframes wave{0%,16%,to{opacity:1}8%{opacity:.35}}.wave{animation:enter .5s ease-out both,wave 9s ease-in-out infinite}@keyframes draw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}.draw{animation:draw 1.2s ease-out both}@keyframes pulse{50%{stroke-opacity:.35}}circle[stroke]{animation:pulse 2.8s ease-in-out infinite}@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
 <rect x="1" y="1" width="858" height="316" rx="10" fill="#FFFFFF" stroke="#D0D7DE"/>
 <circle cx="22" cy="19" r="5.5" fill="#FF5F56"/><circle cx="39" cy="19" r="5.5" fill="#FEBC2E"/><circle cx="56" cy="19" r="5.5" fill="#28C840"/>
 <text x="430.0" y="23" font-size="12" font-weight="400" fill="#59636E" text-anchor="middle">ashmit@portfolio: cat experience.log</text>
 <path d="M1 36H859" stroke="#EAEEF2"/>
-<path d="M34 64H826" stroke="#D0D7DE" stroke-width="2"/>
-<circle cx="34" cy="64" r="6" fill="#FFFFFF" stroke="#8F5A00" stroke-width="2.5"/>
-<text x="28" y="96" font-size="11" font-weight="400" fill="#59636E" >JUL - SEP 2026</text>
-<text x="28" y="119" font-size="16" font-weight="700" fill="#1F2328" >AI Engineer Intern</text>
-<text x="28" y="138" font-size="12" font-weight="400" fill="#0A5C94" >Rtifact, Bengaluru (remote)</text>
-<text x="28" y="176" font-size="24" font-weight="700" fill="#8F5A00" >70 ms</text>
-<text x="28" y="195" font-size="11.5" font-weight="400" fill="#59636E" >stack trace to file:function:line</text>
-<text x="28" y="226" font-size="11.5" font-weight="400" fill="#1F2328" >Code search engine over 37 languages,</text>
-<text x="28" y="244" font-size="11.5" font-weight="400" fill="#1F2328" >11,600+ nodes and 23,700+ edges.</text>
-<text x="28" y="262" font-size="11.5" font-weight="400" fill="#1F2328" >AWS asset graph in Neo4j, updated</text>
-<text x="28" y="280" font-size="11.5" font-weight="400" fill="#1F2328" >in under 50 ms per event.</text>
-<circle cx="308" cy="64" r="6" fill="#FFFFFF" stroke="#8F5A00" stroke-width="2.5"/>
-<text x="302" y="96" font-size="11" font-weight="400" fill="#59636E" >MAY 2026</text>
-<text x="302" y="119" font-size="16" font-weight="700" fill="#1F2328" >MESA, research</text>
-<text x="302" y="138" font-size="12" font-weight="400" fill="#0A5C94" >Scaler Rethesis, co-authored</text>
-<text x="302" y="176" font-size="24" font-weight="700" fill="#8F5A00" >2nd prize</text>
-<text x="302" y="195" font-size="11.5" font-weight="400" fill="#59636E" >AI Research Blitz</text>
-<text x="302" y="226" font-size="11.5" font-weight="400" fill="#1F2328" >Adds learnable higher-order moments</text>
-<text x="302" y="244" font-size="11.5" font-weight="400" fill="#1F2328" >to a transformer's queries and keys.</text>
-<text x="302" y="262" font-size="11.5" font-weight="400" fill="#1F2328" >Extra cost grows only linearly with</text>
-<text x="302" y="280" font-size="11.5" font-weight="400" fill="#1F2328" >sequence length.</text>
-<circle cx="582" cy="64" r="6" fill="#FFFFFF" stroke="#8F5A00" stroke-width="2.5"/>
-<text x="576" y="96" font-size="11" font-weight="400" fill="#59636E" >AUG - SEP 2025</text>
-<text x="576" y="119" font-size="16" font-weight="700" fill="#1F2328" >Project Trainee</text>
-<text x="576" y="138" font-size="12" font-weight="400" fill="#0A5C94" >Tata Communications, Pune</text>
-<text x="576" y="176" font-size="24" font-weight="700" fill="#8F5A00" >5 to 1</text>
-<text x="576" y="195" font-size="11.5" font-weight="400" fill="#59636E" >projected NOC triage engineers</text>
-<text x="576" y="226" font-size="11.5" font-weight="400" fill="#1F2328" >REST endpoints linking New Relic</text>
-<text x="576" y="244" font-size="11.5" font-weight="400" fill="#1F2328" >alerts to ServiceNow: ingestion,</text>
-<text x="576" y="262" font-size="11.5" font-weight="400" fill="#1F2328" >deduplication and status sync.</text>
+<path class="draw" d="M34 64H826" pathLength="1" stroke="#D0D7DE" stroke-width="2"/>
+<g class="enter" style="animation-delay:0.30s"><circle cx="34" cy="64" r="6" fill="#FFFFFF" stroke="#8F5A00" stroke-width="2.5"/><text x="28" y="96" font-size="11" font-weight="400" fill="#59636E" >JUL - SEP 2026</text><text x="28" y="119" font-size="16" font-weight="700" fill="#1F2328" >AI Engineer Intern</text><text x="28" y="138" font-size="12" font-weight="400" fill="#0A5C94" >Rtifact, Bengaluru (remote)</text><text x="28" y="176" font-size="24" font-weight="700" fill="#8F5A00" >70 ms</text><text x="28" y="195" font-size="11.5" font-weight="400" fill="#59636E" >stack trace to file:function:line</text><text x="28" y="226" font-size="11.5" font-weight="400" fill="#1F2328" >Code search engine over 37 languages,</text><text x="28" y="244" font-size="11.5" font-weight="400" fill="#1F2328" >11,600+ nodes and 23,700+ edges.</text><text x="28" y="262" font-size="11.5" font-weight="400" fill="#1F2328" >AWS asset graph in Neo4j, updated</text><text x="28" y="280" font-size="11.5" font-weight="400" fill="#1F2328" >in under 50 ms per event.</text></g>
+<g class="enter" style="animation-delay:0.65s"><circle cx="308" cy="64" r="6" fill="#FFFFFF" stroke="#8F5A00" stroke-width="2.5"/><text x="302" y="96" font-size="11" font-weight="400" fill="#59636E" >MAY 2026</text><text x="302" y="119" font-size="16" font-weight="700" fill="#1F2328" >MESA, research</text><text x="302" y="138" font-size="12" font-weight="400" fill="#0A5C94" >Scaler Rethesis, co-authored</text><text x="302" y="176" font-size="24" font-weight="700" fill="#8F5A00" >2nd prize</text><text x="302" y="195" font-size="11.5" font-weight="400" fill="#59636E" >AI Research Blitz</text><text x="302" y="226" font-size="11.5" font-weight="400" fill="#1F2328" >Adds learnable higher-order moments</text><text x="302" y="244" font-size="11.5" font-weight="400" fill="#1F2328" >to a transformer's queries and keys.</text><text x="302" y="262" font-size="11.5" font-weight="400" fill="#1F2328" >Extra cost grows only linearly with</text><text x="302" y="280" font-size="11.5" font-weight="400" fill="#1F2328" >sequence length.</text></g>
+<g class="enter" style="animation-delay:1.00s"><circle cx="582" cy="64" r="6" fill="#FFFFFF" stroke="#8F5A00" stroke-width="2.5"/><text x="576" y="96" font-size="11" font-weight="400" fill="#59636E" >AUG - SEP 2025</text><text x="576" y="119" font-size="16" font-weight="700" fill="#1F2328" >Project Trainee</text><text x="576" y="138" font-size="12" font-weight="400" fill="#0A5C94" >Tata Communications, Pune</text><text x="576" y="176" font-size="24" font-weight="700" fill="#8F5A00" >5 to 1</text><text x="576" y="195" font-size="11.5" font-weight="400" fill="#59636E" >projected NOC triage engineers</text><text x="576" y="226" font-size="11.5" font-weight="400" fill="#1F2328" >REST endpoints linking New Relic</text><text x="576" y="244" font-size="11.5" font-weight="400" fill="#1F2328" >alerts to ServiceNow: ingestion,</text><text x="576" y="262" font-size="11.5" font-weight="400" fill="#1F2328" >deduplication and status sync.</text></g>
 </svg>

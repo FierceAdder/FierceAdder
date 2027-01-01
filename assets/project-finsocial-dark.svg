@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="208" viewBox="0 0 420 208" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">
-<style>@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+<style>@keyframes enter{from{opacity:0;transform:translateY(8px)}}.enter{animation:enter .5s ease-out both}@keyframes wave{0%,16%,to{opacity:1}8%{opacity:.35}}.wave{animation:enter .5s ease-out both,wave 9s ease-in-out infinite}@keyframes nudge{0%,80%,to{transform:none}90%{transform:translateX(5px)}}.nudge{animation:nudge 3.5s ease-in-out infinite}@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
 <rect x="1" y="1" width="418" height="206" rx="10" fill="#0D1117" stroke="#30363D"/>
 <circle cx="22" cy="19" r="5.5" fill="#FF5F56"/><circle cx="39" cy="19" r="5.5" fill="#FEBC2E"/><circle cx="56" cy="19" r="5.5" fill="#28C840"/>
 <text x="210.0" y="23" font-size="12" font-weight="400" fill="#8B949E" text-anchor="middle">~/projects/finsocial</text>
 <path d="M1 36H419" stroke="#21262D"/>
-<text x="22" y="66" font-size="18" font-weight="700" fill="#E6EDF3" >FinSocial</text>
-<text x="22" y="87" font-size="12.5" font-weight="400" fill="#79B8E0" >Guess what a real share did next</text>
-<text x="398" y="66" font-size="11" font-weight="400" fill="#8B949E" text-anchor="end">open -&gt;</text>
-<text x="22" y="116" font-size="12" font-weight="400" fill="#E6EDF3" >See 90 days of a real chart with the name</text>
-<text x="22" y="134" font-size="12" font-weight="400" fill="#E6EDF3" >hidden, then call the next five. Live chat</text>
-<text x="22" y="152" font-size="12" font-weight="400" fill="#E6EDF3" >rooms, polls and a forum around it.</text>
-<text x="22" y="186" font-size="11" font-weight="400" fill="#8B949E" >React, Node.js, FastAPI, Redis</text>
+<g class="enter" style="animation-delay:0.00s"><text x="22" y="66" font-size="18" font-weight="700" fill="#E6EDF3" >FinSocial</text></g>
+<g class="enter" style="animation-delay:0.07s"><text x="22" y="87" font-size="12.5" font-weight="400" fill="#79B8E0" >Guess what a real share did next</text></g>
+<g class="enter" style="animation-delay:0.14s"><text x="398" y="66" font-size="11" font-weight="400" fill="#8B949E" text-anchor="end" class="nudge">open -&gt;</text></g>
+<g class="enter" style="animation-delay:0.21s"><text x="22" y="116" font-size="12" font-weight="400" fill="#E6EDF3" >See 90 days of a real chart with the name</text></g>
+<g class="enter" style="animation-delay:0.28s"><text x="22" y="134" font-size="12" font-weight="400" fill="#E6EDF3" >hidden, then call the next five. Live chat</text></g>
+<g class="enter" style="animation-delay:0.35s"><text x="22" y="152" font-size="12" font-weight="400" fill="#E6EDF3" >rooms, polls and a forum around it.</text></g>
+<g class="enter" style="animation-delay:0.42s"><text x="22" y="186" font-size="11" font-weight="400" fill="#8B949E" >React, Node.js, FastAPI, Redis</text></g>
 </svg>

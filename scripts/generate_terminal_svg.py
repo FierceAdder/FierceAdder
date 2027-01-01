@@ -2,7 +2,7 @@
 """The neofetch card: the ASCII head (data/bust.json) beside live facts."""
 from datetime import datetime, timezone
 
-from card import THEMES, USER, data, github, save, text, window
+from card import THEMES, USER, data, enter, github, save, text, window
 from calendar import monthrange
 
 W, H = 860, 452
@@ -31,8 +31,8 @@ def row(chars, y, fill):
 def head(t):
     rows = []
     for n, line in enumerate(data("bust.json")["art"]):
-        for chars, color in ((".:-", "blue"), ("=+*#%", "text")):   # shadow, light
-            rows.append(row("".join(c if c in chars else " " for c in line), ART_Y + (n + 1) * CHAR_H, t[color]))
+        layers = ((".:-", "blue"), ("=+*#%", "text"))   # shadow, light
+        rows.append(enter("".join(row("".join(c if c in chars else " " for c in line), ART_Y + (n + 1) * CHAR_H, t[color]) for chars, color in layers), n * 0.03))
     return f'<g font-size="7" font-weight="600">{"".join(rows)}</g>'
 
 
@@ -61,10 +61,11 @@ def main():
                 text(x, 98, f"{USER}@github", t["blue"], 13), f'<path d="M{x} 112H834" stroke="{t["border"]}"/>']
         for i, (key, value, color) in enumerate(facts):
             y = 138 + i * 24
-            body += [text(x, y, key, t["blue"], 13, 600), text(x + 92, y, value, t[color], 13, 400 if color == "text" else 600)]
+            body.append(enter(text(x, y, key, t["blue"], 13, 600) + text(x + 92, y, value, t[color], 13, 400 if color == "text" else 600), 0.3 + i * 0.12))
         body += [f'<rect x="{x + i * 20}" y="412" width="14" height="14" rx="3" fill="{c}"/>' for i, c in enumerate(t["heat"])]
+        body.append(f'<rect class="blink" x="{x + 104}" y="412" width="8" height="14" fill="{t["blue"]}"/>')
         body.append(text(834, 424, f"updated {now:%Y-%m-%d}", t["muted"], 11, extra='text-anchor="end"'))
-        save(f"{mode}_mode.svg", window(W, H, t, "ashmit@portfolio: neofetch", "\n".join(body)))
+        save(f"{mode}_mode.svg", window(W, H, t, "ashmit@portfolio: neofetch", "\n".join(body), "@keyframes blink{50%{opacity:0}}.blink{animation:blink 1.1s step-end infinite}"))
 
 
 if __name__ == "__main__":

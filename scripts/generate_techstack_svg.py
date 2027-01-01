@@ -40,6 +40,9 @@ def icon(slug):
         raise RuntimeError(f"no icon in {url}")
     return paths, 128 if aws else 24
 
+CSS = ("@keyframes drop{from{opacity:0;transform:translateY(-16px)}}@keyframes press{0%,3%,to{transform:none}1.3%{transform:translateY(5px)}}"
+       ".key{animation:drop .4s cubic-bezier(.3,1.3,.6,1) both,press 12s ease-out infinite}")
+
 
 def project(x, y, z):
     depth = y * sin(TILT) + z * cos(TILT)
@@ -114,13 +117,17 @@ def board(colors, art):
            walls(foot, rim, colors["case"], colors["ambient"]),
            f'<path d="{path(rim)}" fill="url(#case)" stroke="{shade(colors["case"], 1.35)}" stroke-width="1"/>',
            f'<path d="{path(well)}" fill="{colors["well"]}"/>']
+    typed = 0
     for r, row in enumerate(ROWS):
         x, y, placed = -w / 2, (r - 1) * UNIT, []
         for label, slug, units, kind in row:
             placed.append((x + units * UNIT / 2, units, label, slug, kind))
             x += units * UNIT
         for x, units, label, slug, kind in sorted(placed, key=lambda k: -abs(k[0])):   # nearer the middle covers
-            out.append(key(x, y, units, label, art.get(slug), colors["ambient"], *colors[kind]))
+            # Keys drop in from the left, then one after another is pressed, in an order that looks like typing.
+            drop, press = 0.2 + (x + w / 2) / w * 0.9 + r * 0.12, 2.5 + typed * 11 % 24 * 0.5
+            typed += 1
+            out.append(f'<g class="key" style="animation-delay:{drop:.2f}s,{press:.2f}s">{key(x, y, units, label, art.get(slug), colors["ambient"], *colors[kind])}</g>')
     return "".join(out)
 
 
@@ -132,7 +139,7 @@ def main():
 <linearGradient id="case" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="{shade(c['case'], 1.12)}"/><stop offset="1" stop-color="{shade(c['case'], .82)}"/></linearGradient>
 <linearGradient id="dish" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#000" stop-opacity=".16"/><stop offset=".55" stop-color="#000" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient></defs>"""
         body = [defs, board(c, art)]
-        save(f"techstack-3d-{mode}.svg", window(W, H, t, "ashmit@portfolio: cat stack.conf", "\n".join(body)))
+        save(f"techstack-3d-{mode}.svg", window(W, H, t, "ashmit@portfolio: cat stack.conf", "\n".join(body), CSS))
 
 
 if __name__ == "__main__":
