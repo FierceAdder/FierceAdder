@@ -4,7 +4,7 @@
 
 <samp>
 CS undergrad · building at the intersection of ML, backend systems, and agentic AI.<br/>
-Currently open to full-time roles and research collaborations — <a href="mailto:ashmitv704@gmail.com">let's talk</a>.
+Currently open to internships for summer 2027 and research collaborations — <a href="mailto:ashmitv704@gmail.com">let's talk</a>.
 </samp>
 
 </div>
